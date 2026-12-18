@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myriam Chair · BUT1 GEA</title>
+  <style>
+    :root {
+      --bg: #fdfaf6;
+      --surface: #ffffff;
+      --surface-alt: #f5efe6;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e5ddd2;
+      --primary: #0f4c4c;       /* Vert pétrole profond */
+      --primary-hover: #0a3636;
+      --accent: #b45309;        /* Terracotta / ambre doux */
+      --accent-soft: #fef3e7;
+      --focus: #d97706;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    /* Lien d'évitement */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 0;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    a:focus-visible,
+    summary:focus-visible,
+    video:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Barre de navigation supérieure */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .topbar nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    .topbar nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .topbar nav a:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    /* Section Hero / Profil (style Léa) */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .profile-card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .profile-card p {
+      margin: 0.35rem 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Sections générales */
+    section.block {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--primary);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    /* Grille d'aperçu des 3 compétences */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .overview-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .overview-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .overview-card p {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .overview-link {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    /* Navigation rapide des chapitres */
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .chapter-pills a {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .chapter-pills a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Cartes de situations (2 par compétence) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .situation-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .situation-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .status-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0.75rem 0;
+    }
+
+    /* Détails dépliables */
+    details {
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style-position: inside;
+      padding: 0.2rem 0;
+    }
+
+    summary:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .details-body {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .chapter-nav {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .chapter-nav a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .chapter-nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section Pitch vidéo STAR */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    video {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1c1917;
+      display: block;
+      margin: 1rem 0;
+    }
+
+    .notice {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Section Bilan */
+    .bilan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Pied de page */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 2rem 1rem 3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .overview-grid,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2.25rem 0 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Barre de navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#profil" class="brand">Myriam Chair · BUT1 GEA</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#profil">Profil et CV</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#video">Pitch vidéo</a></li>
+          <li><a href="#bilan">Bilan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- 1. HERO / PROFIL ET CV -->
+    <section id="profil" class="hero" aria-labelledby="titre-profil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">BUT1 GEA · 2026–2027</span>
+          <h1 id="titre-profil">Myriam Chair</h1>
+          <p class="hero-lead">
+            IUT Ville d'Avray — Université Paris Nanterre. Portfolio de compétences en cours de préparation.
+          </p>
+          <div class="hero-actions">
+            <a href="#competences" class="btn-primary">Explorer mes compétences ↓</a>
+            <a href="assets/cv.pdf" class="btn-secondary">CV PDF</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Informations générales">
+          <span class="profile-tag">BUT1 GEA</span>
+          <h2>Profil et CV</h2>
+          <p><strong>Établissement :</strong> IUT Ville d'Avray — Université Paris Nanterre</p>
+          <p><strong>Année universitaire :</strong> 2026–2027</p>
+          <div class="status-box">Présentation, objectifs et CV en cours de préparation.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. APERÇU DES 3 COMPÉTENCES -->
+    <section id="competences" class="block" aria-labelledby="titre-competences">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Parcours</span>
+          <h2 id="titre-competences">Trois compétences à explorer</h2>
+          <p>Chaque compétence rassemble deux situations distinctes (en cours de préparation).</p>
+        </div>
+
+        <div class="overview-grid">
+          <a href="#analyser" class="overview-card">
+            <div>
+              <div class="overview-num">Compétence 01</div>
+              <h3>Analyser</h3>
+              <p>Deux situations prévues.</p>
+            </div>
+            <span class="overview-link">Ouvrir le chapitre →</span>
+          </a>
+
+          <a href="#decider" class="overview-card">
+            <div>
+              <div class="overview-num">Compétence 02</div>
+              <h3>Décider</h3>
+              <p>Deux situations prévues.</p>
+            </div>
+            <span class="overview-link">Ouvrir le chapitre →</span>
+          </a>
+
+          <a href="#piloter" class="overview-card">
+            <div>
+              <div class="overview-num">Compétence 03</div>
+              <h3>Piloter</h3>
+              <p>Deux situations prévues.</p>
+            </div>
+            <span class="overview-link">Ouvrir le chapitre →</span>
+          </a>
+        </div>
+
+        <div class="chapter-pills" aria-label="Accès rapide aux compétences">
+          <a href="#analyser">01 Analyser</a>
+          <a href="#decider">02 Décider</a>
+          <a href="#piloter">03 Piloter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPÉTENCE 01 : ANALYSER -->
+    <section id="analyser" class="block" aria-labelledby="titre-analyser">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Compétence 01 · Analyser</span>
+          <h2 id="titre-analyser">Analyser les processus de l’organisation dans son environnement</h2>
+        </div>
+
+        <div class="cards-grid">
+          <article class="situation-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">Analyser · Situation 01</span>
+              </div>
+              <h3>Situation 1</h3>
+              <div class="status-box">Cette carte est en cours de préparation.</div>
+            </div>
+            <details>
+              <summary>Voir la démarche et les preuves</summary>
+              <div class="details-body">
+                <div class="status-box">Détails et deux preuves associées en cours de préparation.</div>
+              </div>
+            </details>
+          </article>
+
+          <article class="situation-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">Analyser · Situation 02</span>
+              </div>
+              <h3>Situation 2</h3>
+              <div class="status-box">Cette carte est en cours de préparation.</div>
+            </div>
+            <details>
+              <summary>Voir la démarche et les preuves</summary>
+              <div class="details-body">
+                <div class="status-box">Détails et deux preuves associées en cours de préparation.</div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div class="chapter-nav">
+          <a href="#decider">Décider →</a>
+          <a href="#competences">Toutes les compétences ↑</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMPÉTENCE 02 : DÉCIDER -->
+    <section id="decider" class="block" aria-labelledby="titre-decider">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Compétence 02 · Décider</span>
+          <h2 id="titre-decider">Aider à la prise de décision</h2>
+        </div>
+
+        <div class="cards-grid">
+          <article class="situation-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">Décider · Situation 01</span>
+              </div>
+              <h3>Situation 1</h3>
+              <div class="status-box">Cette carte est en cours de préparation.</div>
+            </div>
+            <details>
+              <summary>Voir la démarche et les preuves</summary>
+              <div class="details-body">
+                <div class="status-box">Détails et deux preuves associées en cours de préparation.</div>
+              </div>
+            </details>
+          </article>
+
+          <article class="situation-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">Décider · Situation 02</span>
+              </div>
+              <h3>Situation 2</h3>
+              <div class="status-box">Cette carte est en cours de préparation.</div>
+            </div>
+            <details>
+              <summary>Voir la démarche et les preuves</summary>
+              <div class="details-body">
+                <div class="status-box">Détails et deux preuves associées en cours de préparation.</div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div class="chapter-nav">
+          <a href="#piloter">Piloter →</a>
+          <a href="#competences">Toutes les compétences ↑</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPÉTENCE 03 : PILOTER -->
+    <section id="piloter" class="block" aria-labelledby="titre-piloter">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Compétence 03 · Piloter</span>
+          <h2 id="titre-piloter">Piloter les relations avec les parties prenantes de l’organisation</h2>
+        </div>
+
+        <div class="cards-grid">
+          <article class="situation-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">Piloter · Situation 01</span>
+              </div>
+              <h3>Situation 1</h3>
+              <div class="status-box">Cette carte est en cours de préparation.</div>
+            </div>
+            <details>
+              <summary>Voir la démarche et les preuves</summary>
+              <div class="details-body">
+                <div class="status-box">Détails et deux preuves associées en cours de préparation.</div>
+              </div>
+            </details>
+          </article>
+
+          <article class="situation-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge">Piloter · Situation 02</span>
+              </div>
+              <h3>Situation 2</h3>
+              <div class="status-box">Cette carte est en cours de préparation.</div>
+            </div>
+            <details>
+              <summary>Voir la démarche et les preuves</summary>
+              <div class="details-body">
+                <div class="status-box">Détails et deux preuves associées en cours de préparation.</div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div class="chapter-nav">
+          <a href="#bilan">Mon bilan →</a>
+          <a href="#competences">Toutes les compétences ↑</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PITCH VIDÉO STAR -->
+    <section id="video" class="block" aria-labelledby="titre-video">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Présentation orale</span>
+          <h2 id="titre-video">Mon pitch vidéo</h2>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" aria-describedby="video-remise">
+            <source src="assets/video-portfolio.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture de vidéos HTML5.
+          </video>
+
+          <div id="video-remise" class="notice">
+            Vidéo en cours de montage. En cas de dépôt privé, la remise sera indiquée ici sans URL publique.
+          </div>
+
+          <details>
+            <summary>Lire la transcription intégrale</summary>
+            <div class="details-body">
+              <div class="status-box">Transcription en cours de préparation.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BILAN -->
+    <section id="bilan" class="block" aria-labelledby="titre-bilan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Bilan réflexif</span>
+          <h2 id="titre-bilan">Bilan BUT1 GEA</h2>
+        </div>
+
+        <div class="bilan-card">
+          <div class="status-box">Bilan en cours de préparation.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Portfolio BUT1 GEA — Myriam Chair | IUT Ville d'Avray — Université Paris Nanterre (2026–2027)</p>
+    </div>
+  </footer>
+</body>
+</html>
